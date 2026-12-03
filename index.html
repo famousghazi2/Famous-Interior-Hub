@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famous Interior Hub | Spatial Design & Software Setup</title>
+    <meta name="description" content="Interior Design educational and software setup hub based in Kasoa-Newtown, Accra, Ghana.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#121212',
+                        charcoalLight: '#1A1A1A',
+                        gold: '#D4AF37',
+                        goldLight: '#F4E4AE',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-ring': 'pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        'pulse-ring': {
+                            '0%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.7)' },
+                            '70%': { boxShadow: '0 0 0 15px rgba(37, 211, 102, 0)' },
+                            '100%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #121212;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30,30,30,0.8) 0%, rgba(18,18,18,0.9) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Parallax Backgrounds */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tab Active State */
+        .tab-btn.active {
+            background-color: #D4AF37;
+            color: #121212;
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        /* Text Gradient */
+        .text-gradient {
+            background: linear-gradient(to right, #F4E4AE, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-charcoal">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-display font-bold text-xl">
+                        F
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl tracking-wide">FAMOUS</h1>
+                        <p class="text-[0.65rem] tracking-[0.2em] text-gold uppercase">Interior Hub</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-300">
+                    <a href="#learn" class="hover:text-gold transition">Learn</a>
+                    <a href="#software" class="hover:text-gold transition">Software</a>
+                    <a href="#hardware" class="hover:text-gold transition">Hardware</a>
+                    <a href="#tutorials" class="hover:text-gold transition">Mentorship</a>
+                    <a href="#pricing" class="hover:text-gold transition">Pricing</a>
+                </div>
+                <div class="hidden md:block">
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I'm%20interested%20in%20your%20services." target="_blank" class="bg-gold hover:bg-goldLight text-charcoal px-5 py-2.5 rounded-full font-semibold text-sm transition-all shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                        Contact Me
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-gold">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#learn" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">Learn</a>
+                <a href="#software" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">Software</a>
+                <a href="#hardware" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">Hardware</a>
+                <a href="#tutorials" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">Mentorship</a>
+                <a href="#pricing" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">Pricing</a>
+                <a href="https://wa.me/233531244651" target="_blank" class="block mt-4 text-center bg-gold text-charcoal px-3 py-2 rounded-md font-bold">WhatsApp Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden parallax" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1920&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/90 to-charcoal"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between w-full mt-20">
+            
+            <!-- Text Content -->
+            <div class="md:w-1/2 text-center md:text-left reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border-gold/30 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-xs font-semibold tracking-wider text-gold uppercase">Kasoa-Newtown, Ghana</span>
+                </div>
+                <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                    Master Spatial Design.<br>
+                    <span class="text-gradient">Equip Your Studio.</span>
+                </h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-lg mx-auto md:mx-0">
+                    The premier hub for Interior Design students. Learn the fundamentals, install industry-standard software, and build a portfolio that stands out.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20would%20like%20to%20book%20a%20software%20setup." target="_blank" class="flex items-center justify-center gap-2 bg-gold hover:bg-goldLight text-charcoal px-8 py-4 rounded-full font-bold transition-all shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                        <i data-lucide="monitor-dot" class="w-5 h-5"></i>
+                        Book Software Setup
+                    </a>
+                    <a href="#learn" class="flex items-center justify-center gap-2 glass hover:bg-white/5 text-white px-8 py-4 rounded-full font-semibold transition-all border-white/20">
+                        <i data-lucide="book-open" class="w-5 h-5 text-gold"></i>
+                        Explore Tutorials
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3D Floating Element (CSS/SVG illusion) -->
+            <div class="md:w-1/2 mt-16 md:mt-0 relative flex justify-center reveal">
+                <div class="relative w-full max-w-md animate-float">
+                    <!-- Abstract 3D Desk/Screen Concept -->
+                    <div class="glass-card rounded-2xl p-6 relative z-10 border-t border-l border-white/20 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-4">
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <span class="text-[0.6rem] tracking-wider text-gray-400 font-mono">FAMOUS_STUDIO_V1.0</span>
+                        </div>
+                        <!-- Blueprint SVG -->
+                        <svg class="w-full h-auto opacity-80" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="10" width="180" height="100" stroke="#D4AF37" stroke-width="1" stroke-dasharray="4 4"/>
+                            <path d="M10 50 H 80 V 110" stroke="#D4AF37" stroke-width="1.5"/>
+                            <rect x="90" y="20" width="80" height="40" stroke="#D4AF37" stroke-width="1.5" fill="rgba(212,175,55,0.1)"/>
+                            <rect x="110" y="70" width="40" height="40" stroke="#D4AF37" stroke-width="1.5"/>
+                            <circle cx="130" cy="90" r="10" stroke="#D4AF37" stroke-width="1"/>
+                            <path d="M90 100 H 200" stroke="#D4AF37" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <!-- Floating UI Elements -->
+                    <div class="absolute -right-8 top-10 glass px-4 py-2 rounded-xl border-gold/30 flex items-center gap-2 shadow-xl z-20">
+                        <i data-lucide="pen-tool" class="text-gold w-4 h-4"></i>
+                        <span class="text-xs font-semibold">Drafting</span>
+                    </div>
+                    <div class="absolute -left-6 bottom-10 glass px-4 py-2 rounded-xl border-gold/30 flex items-center gap-2 shadow-xl z-20">
+                        <i data-lucide="layers" class="text-gold w-4 h-4"></i>
+                        <span class="text-xs font-semibold">3D Modeling</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fundamentals Section -->
+    <section id="learn" class="py-24 relative overflow-hidden bg-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Interior Design <span class="text-gold">Fundamentals</span></h2>
+                <p class="text-gray-400 text-lg">Master the core concepts before touching the software. Build a solid foundation for spatial excellence.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl reveal">
+                    <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
+                        <i data-lucide="layout" class="text-gold w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Spatial Planning</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Learn how to organize space efficiently. Understand circulation, zoning, and furniture placement for optimal flow.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
+                        <i data-lucide="ruler" class="text-gold w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Technical Drafting</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Translate ideas into precise plans, sections, and interior elevations that contractors can actually build from.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
+                        <i data-lucide="box" class="text-gold w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Material Technology</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Understand the properties of wood, stone, glass, and textiles. Learn how to specify the right materials for the right space.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
+                        <i data-lucide="layers" class="text-gold w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Interior Elevations</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Detail your walls. Learn to draw joinery, paneling, lighting layouts, and custom furniture details accurately.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 400ms;">
+                    <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
+                        <i data-lucide="scaling" class="text-gold w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Scale Modeling</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Bring designs to life physically. Master 1:20 and 1:30 ratios using foam board, balsa wood, and acrylic.</p>
+                </div>
+                <!-- Card 6 (Highlight) -->
+                <div class="glass-card p-8 rounded-2xl reveal border-gold/50 bg-gradient-to-br from-gold/10 to-transparent" style="transition-delay: 500ms;">
+                    <h3 class="text-xl font-semibold mb-3 text-gold">Ready to build?</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">Book a 1-on-1 session with Famous to fast-track your learning and master the physical & digital tools.</p>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20want%20to%20learn%20Interior%20Design%20fundamentals." target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-charcoal bg-gold px-4 py-2 rounded-lg hover:bg-white transition-colors">
+                        Book a Session <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software Directory -->
+    <section id="software" class="py-24 relative parallax" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-charcoal/95"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Essential <span class="text-gold">Software Directory</span></h2>
+                <p class="text-gray-400 text-lg">Industry-standard tools. Configured perfectly for your machine.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- AutoCAD -->
+                <div class="glass-card p-6 rounded-2xl reveal">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400 font-bold text-xl">AC</div>
+                        <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">2D Drafting</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">AutoCAD + YQArch</h3>
+                    <p class="text-sm text-gray-400 mb-6 h-16">The industry standard for drafting. YQArch adds powerful architectural blocks and automation tools.</p>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20would%20like%20to%20request%20installation%20of%20AutoCAD%20with%20YQArch." target="_blank" class="w-full flex items-center justify-center gap-2 border border-gold/30 text-gold hover:bg-gold hover:text-charcoal py-2 rounded-lg text-sm font-semibold transition-all">
+                        Request Install <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- SketchUp -->
+                <div class="glass-card p-6 rounded-2xl reveal" style="transition-delay: 100ms;">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 font-bold text-xl">SU</div>
+                        <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">3D Modeling</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">SketchUp Pro</h3>
+                    <p class="text-sm text-gray-400 mb-6 h-16">Intuitive and fast 3D modeling. Perfect for massing, spatial studies, and conceptual design.</p>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20would%20like%20to%20request%20installation%20of%20SketchUp." target="_blank" class="w-full flex items-center justify-center gap-2 border border-gold/30 text-gold hover:bg-gold hover:text-charcoal py-2 rounded-lg text-sm font-semibold transition-all">
+                        Request Install <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Revit -->
+                <div class="glass-card p-6 rounded-2xl reveal" style="transition-delay: 200ms;">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-400 font-bold text-xl">RV</div>
+                        <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">BIM</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Revit</h3>
+                    <p class="text-sm text-gray-400 mb-6 h-16">Building Information Modeling. Generate drawings and schedules directly from your 3D model.</p>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20would%20like%20to%20request%20installation%20of%20Revit." target="_blank" class="w-full flex items-center justify-center gap-2 border border-gold/30 text-gold hover:bg-gold hover:text-charcoal py-2 rounded-lg text-sm font-semibold transition-all">
+                        Request Install <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Rhino -->
+                <div class="glass-card p-6 rounded-2xl reveal" style="transition-delay: 300ms;">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-gray-500/10 flex items-center justify-center text-gray-300 font-bold text-xl">RH</div>
+                        <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">NURBS</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Rhino 7 / 8</h3>
+                    <p class="text-sm text-gray-400 mb-6 h-16">Advanced NURBS modeling. Ideal for complex parametric shapes, curved facades, and custom furniture.</p>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20would%20like%20to%20request%20installation%20of%20Rhino." target="_blank" class="w-full flex items-center justify-center gap-2 border border-gold/30 text-gold hover:bg-gold hover:text-charcoal py-2 rounded-lg text-sm font-semibold transition-all">
+                        Request Install <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- D5 Render -->
+                <div class="glass-card p-6 rounded-2xl reveal border-gold/30 bg-gradient-to-b from-gold/5 to-transparent" style="transition-delay: 400ms;">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-gold/20 flex items-center justify-center text-gold font-bold text-xl">D5</div>
+                        <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-gold/20 text-gold px-2 py-1 rounded">Real-Time</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">D5 Render</h3>
+                    <p class="text-sm text-gray-400 mb-6 h-16">Next-gen real-time ray tracing. Produce photorealistic renders and animations in seconds.</p>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20would%20like%20to%20request%20installation%20of%20D5%20Render." target="_blank" class="w-full flex items-center justify-center gap-2 bg-gold text-charcoal hover:bg-goldLight py-2 rounded-lg text-sm font-semibold transition-all">
+                        Request Install <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Custom Request -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-center items-center text-center reveal border-dashed border-white/20 hover:border-gold/50" style="transition-delay: 500ms;">
+                    <i data-lucide="help-circle" class="w-10 h-10 text-gold mb-3"></i>
+                    <h3 class="text-lg font-bold mb-2">Need something else?</h3>
+                    <p class="text-xs text-gray-400 mb-4">We also install Enscape, Lumion, V-Ray, Corona, and Adobe Suite.</p>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20need%20help%20with%20a%20specific%20software%20installation." target="_blank" class="text-sm font-semibold text-gold hover:text-white transition-colors underline underline-offset-4">
+                        Ask Famous
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware Guide -->
+    <section id="hardware" class="py-24 bg-charcoalLight relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">PC & Hardware <span class="text-gold">Requirements</span></h2>
+                <p class="text-gray-400 text-lg">Don't let a slow laptop crash your renders. Know what you need to run 3D software smoothly.</p>
+            </div>
+
+            <div class="glass rounded-3xl overflow-hidden reveal border border-white/10 shadow-2xl">
+                <!-- Tabs -->
+                <div class="flex border-b border-white/10">
+                    <button class="tab-btn active flex-1 py-4 text-center text-sm md:text-base transition-colors duration-300 flex items-center justify-center gap-2" data-target="windows">
+                        <i data-lucide="monitor" class="w-5 h-5"></i> Windows Laptops
+                    </button>
+                    <button class="tab-btn flex-1 py-4 text-center text-sm md:text-base transition-colors duration-300 flex items-center justify-center gap-2 hover:bg-white/5" data-target="mac">
+                        <i data-lucide="laptop" class="w-5 h-5"></i> MacBooks
+                    </button>
+                </div>
+
+                <!-- Content Area -->
+                <div class="p-6 md:p-8">
+                    <!-- Windows Table -->
+                    <div id="windows" class="tab-content block overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="border-b border-white/10 text-gold text-sm uppercase tracking-wider">
+                                    <th class="py-4 px-4 font-semibold">Component</th>
+                                    <th class="py-4 px-4 font-semibold">Minimum Specs</th>
+                                    <th class="py-4 px-4 font-semibold">Recommended Specs</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm text-gray-300 divide-y divide-white/5">
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="py-4 px-4 font-medium text-white flex items-center gap-2"><i data-lucide="cpu" class="w-4 h-4 text-gold/70"></i> CPU</td>
+                                    <td class="py-4 px-4">Intel Core i5 (10th Gen) / Ryzen 5</td>
+                                    <td class="py-4 px-4 text-white font-medium">Intel Core i7 / Ryzen 7 (12th Gen+)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="py-4 px-4 font-medium text-white flex items-center gap-2"><i data-lucide="memory-stick" class="w-4 h-4 text-gold/70"></i> RAM</td>
+                                    <td class="py-4 px-4">16 GB DDR4</td>
+                                    <td class="py-4 px-4 text-white font-medium">32 GB DDR5</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="py-4 px-4 font-medium text-white flex items-center gap-2"><i data-lucide="gpu" class="w-4 h-4 text-gold/70"></i> GPU</td>
+                                    <td class="py-4 px-4">NVIDIA GTX 1650 / RTX 3050 (4GB VRAM)</td>
+                                    <td class="py-4 px-4 text-white font-medium">NVIDIA RTX 4060 / 4070 (8GB+ VRAM)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="py-4 px-4 font-medium text-white flex items-center gap-2"><i data-lucide="hard-drive" class="w-4 h-4 text-gold/70"></i> Storage</td>
+                                    <td class="py-4 px-4">512 GB NVMe SSD</td>
+                                    <td class="py-4 px-4 text-white font-medium">1 TB NVMe SSD</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-6 p-4 rounded-xl bg-gold/10 border border-gold/20 text-sm">
+                            <p class="text-gold flex items-start gap-2">
+                                <i data-lucide="info" class="w-5 h-5 shrink-0"></i>
+                                <span><strong>Pro Tip:</strong> Windows laptops offer the widest compatibility for software like Revit and Lumion. Always prioritize a dedicated GPU with high VRAM over a faster CPU for rendering.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mac Table -->
+                    <div id="mac" class="tab-content hidden overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="border-b border-white/10 text-gold text-sm uppercase tracking-wider">
+                                    <th class="py-4 px-4 font-semibold">Component</th>
+                                    <th class="py-4 px-4 font-semibold">Minimum Specs</th>
+                                    <th class="py-4 px-4 font-semibold">Recommended Specs</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm text-gray-300 divide-y divide-white/5">
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="py-4 px-4 font-medium text-white flex items-center gap-2"><i data-lucide="cpu" class="w-4 h-4 text-gold/70"></i> Chip</td>
+                                    <td class="py-4 px-4">Apple M1 / Intel Core i5 (2019+)</td>
+                                    <td class="py-4 px-4 text-white font-medium">Apple M2 Pro / M3 Pro or higher</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="py-4 px-4 font-medium text-white flex items-center gap-2"><i data-lucide="memory-stick" class="w-4 h-4 text-gold/70"></i> Unified Memory</td>
+                                    <td class="py-4 px-4">16 GB</td>
+                                    <td class="py-4 px-4 text-white font-medium">32 GB (shared with GPU)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="py-4 px-4 font-medium text-white flex items-center gap-2"><i data-lucide="gpu" class="w-4 h-4 text-gold/70"></i> Graphics</td>
+                                    <td class="py-4 px-4">8-core integrated GPU</td>
+                                    <td class="py-4 px-4 text-white font-medium">16–18 core integrated GPU</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition">
+                                    <td class="py-4 px-4 font-medium text-white flex items-center gap-2"><i data-lucide="hard-drive" class="w-4 h-4 text-gold/70"></i> Storage</td>
+                                    <td class="py-4 px-4">512 GB SSD</td>
+                                    <td class="py-4 px-4 text-white font-medium">1 TB SSD + external drive</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-6 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 text-sm">
+                            <p class="text-blue-300 flex items-start gap-2">
+                                <i data-lucide="info" class="w-5 h-5 shrink-0"></i>
+                                <span><strong>Intel Mac & Boot Camp:</strong> Intel-based Macs can run Windows via Boot Camp to use Revit or Lumion. Apple Silicon (M1/M2/M3) cannot use Boot Camp, but apps like SketchUp and D5 Render run natively and incredibly fast.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorials & Mentorship -->
+    <section id="tutorials" class="py-24 relative overflow-hidden bg-charcoal">
+        <!-- Decorative ambient light -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Left Side: Info & Avatar -->
+                <div class="reveal">
+                    <h2 class="font-display text-3xl md:text-5xl font-bold mb-6">Learn directly from <span class="text-gold">Famous</span></h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Skip the endless YouTube tutorials. Get personalized, hands-on mentorship tailored to your specific course requirements and laptop specs.
+                    </p>
+
+                    <!-- 3D-ish Mentor Avatar Card -->
+                    <div class="glass-card p-6 rounded-2xl flex items-center gap-6 border-l-4 border-l-gold relative overflow-hidden">
+                        <div class="absolute right-0 top-0 opacity-10">
+                            <i data-lucide="graduation-cap" class="w-32 h-32 text-gold"></i>
+                        </div>
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-charcoal to-gray-800 border-2 border-gold flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                            <!-- Stylized 3D Avatar SVG -->
+                            <svg viewBox="0 0 100 100" class="w-16 h-16">
+                                <circle cx="50" cy="50" r="45" fill="#1A1A1A" stroke="#D4AF37" stroke-width="2"/>
+                                <path d="M30 70 Q50 90 70 70" stroke="#D4AF37" stroke-width="2" fill="none"/>
+                                <circle cx="50" cy="40" r="15" fill="#333" stroke="#D4AF37" stroke-width="1.5"/>
+                                <path d="M35 35 Q50 20 65 35" stroke="#D4AF37" stroke-width="2" fill="none"/>
+                                <rect x="45" y="55" width="10" height="15" fill="#D4AF37" rx="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Famous <span class="text-sm font-normal text-gray-400">(Ghazi Mufeed)</span></h3>
+                            <p class="text-gold text-sm font-medium mb-2">Lead Designer & Software Mentor</p>
+                            <p class="text-xs text-gray-400">Specializing in architectural workflows, 3D rendering, and hardware optimization.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 space-y-4">
+                        <div class="flex items-center gap-3 text-sm text-gray-300">
+                            <i data-lucide="check-circle-2" class="text-gold w-5 h-5"></i> 1-on-1 Private Tutoring
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-300">
+                            <i data-lucide="check-circle-2" class="text-gold w-5 h-5"></i> Small Group Studio Sessions
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-300">
+                            <i data-lucide="check-circle-2" class="text-gold w-5 h-5"></i> Portfolio & Presentation Feedback
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Booking Form -->
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <div class="glass-card p-8 rounded-3xl shadow-2xl">
+                        <h3 class="font-display text-2xl font-bold mb-2">Request a Session</h3>
+                        <p class="text-sm text-gray-400 mb-6">Fill this out and we'll open WhatsApp with your request.</p>
+                        
+                        <form id="booking-form" class="space-y-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Your Name</label>
+                                <input type="text" id="name" required class="w-full bg-charcoal/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" placeholder="e.g., Ama Mensah">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Training Topic</label>
+                                <select id="topic" class="w-full bg-charcoal/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all appearance-none">
+                                    <option value="AutoCAD Drafting & YQArch">AutoCAD Drafting & YQArch</option>
+                                    <option value="3D Modeling in SketchUp">3D Modeling in SketchUp</option>
+                                    <option value="BIM with Revit">BIM with Revit</option>
+                                    <option value="D5 Render & Real-Time Rendering">D5 Render & Real-Time Rendering</option>
+                                    <option value="Physical Scale Modeling">Physical Scale Modeling</option>
+                                    <option value="PC Hardware Optimization">PC Hardware Optimization</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Preferred Time</label>
+                                <select id="time" class="w-full bg-charcoal/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all appearance-none">
+                                    <option value="Morning (9am - 12pm)">Morning (9am - 12pm)</option>
+                                    <option value="Afternoon (1pm - 4pm)">Afternoon (1pm - 4pm)</option>
+                                    <option value="Evening (5pm - 8pm)">Evening (5pm - 8pm)</option>
+                                    <option value="Weekend Session">Weekend Session</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="w-full mt-4 bg-gold hover:bg-goldLight text-charcoal font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                Send Request via WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 relative parallax" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1920&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-charcoal/95"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Transparent <span class="text-gold">Pricing</span></h2>
+                <p class="text-gray-400 text-lg">Simple packages. No hidden fees. Get your studio fully equipped.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Single Setup -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col reveal">
+                    <h3 class="text-xl font-bold text-white mb-2">Single Software Setup</h3>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">Perfect for installing one specific tool you need for a project.</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-display font-bold text-white">₵40</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-gray-300 flex-grow">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> Installation of 1 software</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> Basic setup & activation check</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> Hardware compatibility check</li>
+                    </ul>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20would%20like%20to%20book%20the%20Single%20Software%20Setup%20(%E2%82%B540)." target="_blank" class="w-full block text-center border border-gold/30 text-gold hover:bg-gold hover:text-charcoal font-semibold py-3 rounded-xl transition-all">
+                        Book via WhatsApp
+                    </a>
+                </div>
+
+                <!-- Full Suite (Popular) -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col relative border-gold shadow-[0_0_30px_rgba(212,175,55,0.15)] bg-gradient-to-b from-charcoal to-[#1a1a1a] transform md:-translate-y-4 reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gold text-charcoal font-bold text-xs uppercase tracking-wider py-1 px-4 rounded-full">
+                        Most Popular
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 mt-2">Full Studio Suite</h3>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">The complete package. Everything you need to design, model, and render.</p>
+                    <div class="mb-6">
+                        <span class="text-5xl font-display font-bold text-gold">₵240</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-gray-300 flex-grow">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> AutoCAD + YQArch Plugin</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> SketchUp Pro</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> Revit or Rhino</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> D5 Render</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> Full PC Optimization</li>
+                    </ul>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20would%20like%20to%20book%20the%20Full%20Studio%20Suite%20(%E2%82%B5240)." target="_blank" class="w-full block text-center bg-gold hover:bg-goldLight text-charcoal font-bold py-3 rounded-xl transition-all shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                        Book via WhatsApp
+                    </a>
+                </div>
+
+                <!-- Mentorship -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col reveal" style="transition-delay: 200ms;">
+                    <h3 class="text-xl font-bold text-white mb-2">1-on-1 Mentorship</h3>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">Private practical walkthroughs to master your workflows.</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-display font-bold text-white">₵150</span>
+                        <span class="text-gray-400 text-sm"> / session</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-gray-300 flex-grow">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> Personalized training topic</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> Drafting, 3D, or Rendering</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-gold shrink-0"></i> Portfolio review included</li>
+                    </ul>
+                    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20would%20like%20to%20book%20a%201-on-1%20Mentorship%20session%20(%E2%82%B5150)." target="_blank" class="w-full block text-center border border-gold/30 text-gold hover:bg-gold hover:text-charcoal font-semibold py-3 rounded-xl transition-all">
+                        Book via WhatsApp
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-display font-bold text-xl">
+                            F
+                        </div>
+                        <div>
+                            <h2 class="font-display text-xl tracking-wide text-white">FAMOUS</h2>
+                            <p class="text-[0.65rem] tracking-[0.2em] text-gold uppercase">Interior Hub</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-md leading-relaxed mb-6">
+                        Empowering the next generation of Interior Designers and Architects in Ghana with the right skills, software, and hardware to succeed.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <a href="https://wa.me/233531244651" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-gold hover:bg-white/10 transition">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-gold hover:bg-white/10 transition">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-gold hover:bg-white/10 transition">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#learn" class="hover:text-gold transition">Design Fundamentals</a></li>
+                        <li><a href="#software" class="hover:text-gold transition">Software Directory</a></li>
+                        <li><a href="#hardware" class="hover:text-gold transition">Hardware Guide</a></li>
+                        <li><a href="#tutorials" class="hover:text-gold transition">Mentorship</a></li>
+                        <li><a href="#pricing" class="hover:text-gold transition">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                            Kasoa-Newtown, Accra, Ghana
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                            +233 53 124 4651
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="clock" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                            Mon - Sat: 9:00am - 8:00pm
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-xs text-center md:text-left">
+                    &copy; <span id="year"></span> Famous Interior Hub. Founded by Famous (Ghazi Mufeed). All rights reserved.
+                </p>
+                <p class="text-gray-500 text-xs">
+                    Designed for the modern architectural student.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Agent Button -->
+    <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I'm%20interested%20in%20learning%20more%20about%20your%20services." target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 animate-pulse-ring flex items-center justify-center group">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+        <span class="absolute right-full mr-3 bg-charcoal text-white text-xs py-2 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10 pointer-events-none">
+            Chat with Famous
+        </span>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Hardware Tabs Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active from all buttons
+                tabBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked
+                btn.classList.add('active');
+
+                // Hide all contents
+                tabContents.forEach(c => c.classList.add('hidden'));
+                // Show target content
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.remove('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation Observer
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: stop observing once revealed
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Booking Form -> WhatsApp Integration
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const topic = document.getElementById('topic').value;
+            const time = document.getElementById('time').value;
+            
+            const phone = "233531244651";
+            const text = `Hello Famous! I'd like to book a mentorship session.%0A%0A*Name:* ${name}%0A*Topic:* ${topic}%0A*Preferred Time:* ${time}`;
+            
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        });
+    </script>
+</body>
+</html>
