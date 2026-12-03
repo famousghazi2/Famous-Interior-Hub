@@ -6,7 +6,6 @@
     <title>Famous Interior Hub | Spatial Design & Software Setup</title>
     <meta name="description" content="Interior Design educational and software setup hub based in Kasoa-Newtown, Accra, Ghana.">
     
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -42,12 +41,10 @@
         }
     </script>
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
@@ -56,37 +53,29 @@
             color: #f3f4f6;
             overflow-x: hidden;
         }
-        
-        /* Glassmorphism */
         .glass {
             background: rgba(26, 26, 26, 0.6);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        
         .glass-card {
             background: linear-gradient(145deg, rgba(30,30,30,0.8) 0%, rgba(18,18,18,0.9) 100%);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(212, 175, 55, 0.15);
             transition: all 0.3s ease;
         }
-        
         .glass-card:hover {
             border-color: rgba(212, 175, 55, 0.5);
             transform: translateY(-5px);
             box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.2);
         }
-
-        /* Parallax Backgrounds */
         .parallax {
             background-attachment: fixed;
             background-position: center;
             background-repeat: no-repeat;
             background-size: cover;
         }
-
-        /* Scroll Reveal */
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -96,21 +85,15 @@
             opacity: 1;
             transform: translateY(0);
         }
-
-        /* Tab Active State */
         .tab-btn.active {
             background-color: #D4AF37;
             color: #121212;
             font-weight: 600;
         }
-
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #121212; }
         ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
-
-        /* Text Gradient */
         .text-gradient {
             background: linear-gradient(to right, #F4E4AE, #D4AF37);
             -webkit-background-clip: text;
@@ -120,7 +103,6 @@
 </head>
 <body class="antialiased selection:bg-gold selection:text-charcoal">
 
-    <!-- Navigation -->
     <nav class="fixed w-full z-50 glass transition-all duration-300 border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
@@ -145,7 +127,6 @@
                         Contact Me
                     </a>
                 </div>
-                <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
                     <button id="mobile-menu-btn" class="text-gray-300 hover:text-gold">
                         <i data-lucide="menu" class="w-7 h-7"></i>
@@ -153,7 +134,6 @@
                 </div>
             </div>
         </div>
-        <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 <a href="#learn" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">Learn</a>
@@ -166,13 +146,11 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="relative h-screen flex items-center justify-center overflow-hidden parallax" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1920&auto=format&fit=crop');">
         <div class="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/90 to-charcoal"></div>
         
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between w-full mt-20">
             
-            <!-- Text Content -->
             <div class="md:w-1/2 text-center md:text-left reveal">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border-gold/30 mb-6">
                     <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
@@ -197,10 +175,8 @@
                 </div>
             </div>
 
-            <!-- 3D Floating Element (CSS/SVG illusion) -->
             <div class="md:w-1/2 mt-16 md:mt-0 relative flex justify-center reveal">
                 <div class="relative w-full max-w-md animate-float">
-                    <!-- Abstract 3D Desk/Screen Concept -->
                     <div class="glass-card rounded-2xl p-6 relative z-10 border-t border-l border-white/20 shadow-2xl">
                         <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-4">
                             <div class="flex gap-2">
@@ -210,7 +186,6 @@
                             </div>
                             <span class="text-[0.6rem] tracking-wider text-gray-400 font-mono">FAMOUS_STUDIO_V1.0</span>
                         </div>
-                        <!-- Blueprint SVG -->
                         <svg class="w-full h-auto opacity-80" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="10" y="10" width="180" height="100" stroke="#D4AF37" stroke-width="1" stroke-dasharray="4 4"/>
                             <path d="M10 50 H 80 V 110" stroke="#D4AF37" stroke-width="1.5"/>
@@ -220,7 +195,6 @@
                             <path d="M90 100 H 200" stroke="#D4AF37" stroke-width="1"/>
                         </svg>
                     </div>
-                    <!-- Floating UI Elements -->
                     <div class="absolute -right-8 top-10 glass px-4 py-2 rounded-xl border-gold/30 flex items-center gap-2 shadow-xl z-20">
                         <i data-lucide="pen-tool" class="text-gold w-4 h-4"></i>
                         <span class="text-xs font-semibold">Drafting</span>
@@ -234,7 +208,6 @@
         </div>
     </section>
 
-    <!-- Fundamentals Section -->
     <section id="learn" class="py-24 relative overflow-hidden bg-charcoal">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16 reveal">
@@ -243,7 +216,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Card 1 -->
                 <div class="glass-card p-8 rounded-2xl reveal">
                     <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
                         <i data-lucide="layout" class="text-gold w-7 h-7"></i>
@@ -251,7 +223,6 @@
                     <h3 class="text-xl font-semibold mb-3">Spatial Planning</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">Learn how to organize space efficiently. Understand circulation, zoning, and furniture placement for optimal flow.</p>
                 </div>
-                <!-- Card 2 -->
                 <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 100ms;">
                     <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
                         <i data-lucide="ruler" class="text-gold w-7 h-7"></i>
@@ -259,7 +230,6 @@
                     <h3 class="text-xl font-semibold mb-3">Technical Drafting</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">Translate ideas into precise plans, sections, and interior elevations that contractors can actually build from.</p>
                 </div>
-                <!-- Card 3 -->
                 <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 200ms;">
                     <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
                         <i data-lucide="box" class="text-gold w-7 h-7"></i>
@@ -267,7 +237,6 @@
                     <h3 class="text-xl font-semibold mb-3">Material Technology</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">Understand the properties of wood, stone, glass, and textiles. Learn how to specify the right materials for the right space.</p>
                 </div>
-                <!-- Card 4 -->
                 <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 300ms;">
                     <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
                         <i data-lucide="layers" class="text-gold w-7 h-7"></i>
@@ -275,7 +244,6 @@
                     <h3 class="text-xl font-semibold mb-3">Interior Elevations</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">Detail your walls. Learn to draw joinery, paneling, lighting layouts, and custom furniture details accurately.</p>
                 </div>
-                <!-- Card 5 -->
                 <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 400ms;">
                     <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center mb-6">
                         <i data-lucide="scaling" class="text-gold w-7 h-7"></i>
@@ -283,7 +251,6 @@
                     <h3 class="text-xl font-semibold mb-3">Scale Modeling</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">Bring designs to life physically. Master 1:20 and 1:30 ratios using foam board, balsa wood, and acrylic.</p>
                 </div>
-                <!-- Card 6 (Highlight) -->
                 <div class="glass-card p-8 rounded-2xl reveal border-gold/50 bg-gradient-to-br from-gold/10 to-transparent" style="transition-delay: 500ms;">
                     <h3 class="text-xl font-semibold mb-3 text-gold">Ready to build?</h3>
                     <p class="text-gray-300 text-sm leading-relaxed mb-6">Book a 1-on-1 session with Famous to fast-track your learning and master the physical & digital tools.</p>
@@ -295,7 +262,6 @@
         </div>
     </section>
 
-    <!-- Software Directory -->
     <section id="software" class="py-24 relative parallax" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920&auto=format&fit=crop');">
         <div class="absolute inset-0 bg-charcoal/95"></div>
         
@@ -306,10 +272,11 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- AutoCAD -->
                 <div class="glass-card p-6 rounded-2xl reveal">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400 font-bold text-xl">AC</div>
+                        <div class="w-14 h-14 rounded-lg bg-white/5 p-2 flex items-center justify-center border border-white/10">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Autodesk_AutoCAD_logo.svg/512px-Autodesk_AutoCAD_logo.svg.png" alt="AutoCAD Logo" class="w-full h-full object-contain">
+                        </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">2D Drafting</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">AutoCAD + YQArch</h3>
@@ -319,10 +286,11 @@
                     </a>
                 </div>
 
-                <!-- SketchUp -->
                 <div class="glass-card p-6 rounded-2xl reveal" style="transition-delay: 100ms;">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 font-bold text-xl">SU</div>
+                        <div class="w-14 h-14 rounded-lg bg-white/5 p-2 flex items-center justify-center border border-white/10">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/SketchUp_logo.svg/512px-SketchUp_logo.svg.png" alt="SketchUp Logo" class="w-full h-full object-contain">
+                        </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">3D Modeling</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">SketchUp Pro</h3>
@@ -332,10 +300,11 @@
                     </a>
                 </div>
 
-                <!-- Revit -->
                 <div class="glass-card p-6 rounded-2xl reveal" style="transition-delay: 200ms;">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-400 font-bold text-xl">RV</div>
+                        <div class="w-14 h-14 rounded-lg bg-white/5 p-2 flex items-center justify-center border border-white/10">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Autodesk_Revit_Logo.svg/512px-Autodesk_Revit_Logo.svg.png" alt="Revit Logo" class="w-full h-full object-contain">
+                        </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">BIM</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Revit</h3>
@@ -345,10 +314,11 @@
                     </a>
                 </div>
 
-                <!-- Rhino -->
                 <div class="glass-card p-6 rounded-2xl reveal" style="transition-delay: 300ms;">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-gray-500/10 flex items-center justify-center text-gray-300 font-bold text-xl">RH</div>
+                        <div class="w-14 h-14 rounded-lg bg-white/5 p-2 flex items-center justify-center border border-white/10">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Rhinoceros_3D_logo.svg/512px-Rhinoceros_3D_logo.svg.png" alt="Rhino Logo" class="w-full h-full object-contain">
+                        </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">NURBS</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Rhino 7 / 8</h3>
@@ -358,10 +328,11 @@
                     </a>
                 </div>
 
-                <!-- D5 Render -->
                 <div class="glass-card p-6 rounded-2xl reveal border-gold/30 bg-gradient-to-b from-gold/5 to-transparent" style="transition-delay: 400ms;">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-gold/20 flex items-center justify-center text-gold font-bold text-xl">D5</div>
+                        <div class="w-14 h-14 rounded-lg bg-gold/10 p-2 flex items-center justify-center border border-gold/20">
+                            <img src="https://logo.clearbit.com/d5render.com" alt="D5 Render Logo" class="w-full h-full object-contain rounded">
+                        </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-gold/20 text-gold px-2 py-1 rounded">Real-Time</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">D5 Render</h3>
@@ -371,7 +342,6 @@
                     </a>
                 </div>
                 
-                <!-- Custom Request -->
                 <div class="glass-card p-6 rounded-2xl flex flex-col justify-center items-center text-center reveal border-dashed border-white/20 hover:border-gold/50" style="transition-delay: 500ms;">
                     <i data-lucide="help-circle" class="w-10 h-10 text-gold mb-3"></i>
                     <h3 class="text-lg font-bold mb-2">Need something else?</h3>
@@ -384,7 +354,6 @@
         </div>
     </section>
 
-    <!-- Hardware Guide -->
     <section id="hardware" class="py-24 bg-charcoalLight relative">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-12 reveal">
@@ -393,7 +362,6 @@
             </div>
 
             <div class="glass rounded-3xl overflow-hidden reveal border border-white/10 shadow-2xl">
-                <!-- Tabs -->
                 <div class="flex border-b border-white/10">
                     <button class="tab-btn active flex-1 py-4 text-center text-sm md:text-base transition-colors duration-300 flex items-center justify-center gap-2" data-target="windows">
                         <i data-lucide="monitor" class="w-5 h-5"></i> Windows Laptops
@@ -403,9 +371,7 @@
                     </button>
                 </div>
 
-                <!-- Content Area -->
                 <div class="p-6 md:p-8">
-                    <!-- Windows Table -->
                     <div id="windows" class="tab-content block overflow-x-auto">
                         <table class="w-full text-left border-collapse min-w-[600px]">
                             <thead>
@@ -446,7 +412,6 @@
                         </div>
                     </div>
 
-                    <!-- Mac Table -->
                     <div id="mac" class="tab-content hidden overflow-x-auto">
                         <table class="w-full text-left border-collapse min-w-[600px]">
                             <thead>
@@ -491,29 +456,24 @@
         </div>
     </section>
 
-    <!-- Tutorials & Mentorship -->
     <section id="tutorials" class="py-24 relative overflow-hidden bg-charcoal">
-        <!-- Decorative ambient light -->
         <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 
-                <!-- Left Side: Info & Avatar -->
                 <div class="reveal">
                     <h2 class="font-display text-3xl md:text-5xl font-bold mb-6">Learn directly from <span class="text-gold">Famous</span></h2>
                     <p class="text-gray-400 text-lg mb-8 leading-relaxed">
                         Skip the endless YouTube tutorials. Get personalized, hands-on mentorship tailored to your specific course requirements and laptop specs.
                     </p>
 
-                    <!-- 3D-ish Mentor Avatar Card -->
                     <div class="glass-card p-6 rounded-2xl flex items-center gap-6 border-l-4 border-l-gold relative overflow-hidden">
                         <div class="absolute right-0 top-0 opacity-10">
                             <i data-lucide="graduation-cap" class="w-32 h-32 text-gold"></i>
                         </div>
                         <div class="w-24 h-24 rounded-full bg-gradient-to-br from-charcoal to-gray-800 border-2 border-gold flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
-                            <!-- Stylized 3D Avatar SVG -->
                             <svg viewBox="0 0 100 100" class="w-16 h-16">
                                 <circle cx="50" cy="50" r="45" fill="#1A1A1A" stroke="#D4AF37" stroke-width="2"/>
                                 <path d="M30 70 Q50 90 70 70" stroke="#D4AF37" stroke-width="2" fill="none"/>
@@ -542,7 +502,6 @@
                     </div>
                 </div>
 
-                <!-- Right Side: Booking Form -->
                 <div class="reveal" style="transition-delay: 200ms;">
                     <div class="glass-card p-8 rounded-3xl shadow-2xl">
                         <h3 class="font-display text-2xl font-bold mb-2">Request a Session</h3>
@@ -587,7 +546,6 @@
         </div>
     </section>
 
-    <!-- Pricing Section -->
     <section id="pricing" class="py-24 relative parallax" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1920&auto=format&fit=crop');">
         <div class="absolute inset-0 bg-charcoal/95"></div>
         
@@ -599,7 +557,6 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
                 
-                <!-- Single Setup -->
                 <div class="glass-card p-8 rounded-3xl flex flex-col reveal">
                     <h3 class="text-xl font-bold text-white mb-2">Single Software Setup</h3>
                     <p class="text-sm text-gray-400 mb-6 flex-grow">Perfect for installing one specific tool you need for a project.</p>
@@ -616,7 +573,6 @@
                     </a>
                 </div>
 
-                <!-- Full Suite (Popular) -->
                 <div class="glass-card p-8 rounded-3xl flex flex-col relative border-gold shadow-[0_0_30px_rgba(212,175,55,0.15)] bg-gradient-to-b from-charcoal to-[#1a1a1a] transform md:-translate-y-4 reveal" style="transition-delay: 100ms;">
                     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gold text-charcoal font-bold text-xs uppercase tracking-wider py-1 px-4 rounded-full">
                         Most Popular
@@ -638,7 +594,6 @@
                     </a>
                 </div>
 
-                <!-- Mentorship -->
                 <div class="glass-card p-8 rounded-3xl flex flex-col reveal" style="transition-delay: 200ms;">
                     <h3 class="text-xl font-bold text-white mb-2">1-on-1 Mentorship</h3>
                     <p class="text-sm text-gray-400 mb-6 flex-grow">Private practical walkthroughs to master your workflows.</p>
@@ -660,7 +615,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="bg-charcoal border-t border-white/10 pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
@@ -732,7 +686,6 @@
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Agent Button -->
     <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I'm%20interested%20in%20learning%20more%20about%20your%20services." target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 animate-pulse-ring flex items-center justify-center group">
         <i data-lucide="message-circle" class="w-7 h-7"></i>
         <span class="absolute right-full mr-3 bg-charcoal text-white text-xs py-2 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10 pointer-events-none">
@@ -740,81 +693,44 @@
         </span>
     </a>
 
-    <!-- JavaScript -->
     <script>
-        // Initialize Lucide Icons
         lucide.createIcons();
-
-        // Set Current Year
         document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Mobile Menu Toggle
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
-
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
-
-        // Close mobile menu on link click
+        btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
         document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                menu.classList.add('hidden');
-            });
+            link.addEventListener('click', () => { menu.classList.add('hidden'); });
         });
-
-        // Hardware Tabs Logic
         const tabBtns = document.querySelectorAll('.tab-btn');
         const tabContents = document.querySelectorAll('.tab-content');
-
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                // Remove active from all buttons
                 tabBtns.forEach(b => b.classList.remove('active'));
-                // Add active to clicked
                 btn.classList.add('active');
-
-                // Hide all contents
                 tabContents.forEach(c => c.classList.add('hidden'));
-                // Show target content
                 const targetId = btn.getAttribute('data-target');
                 document.getElementById(targetId).classList.remove('hidden');
             });
         });
-
-        // Scroll Reveal Animation Observer
         const revealElements = document.querySelectorAll('.reveal');
-
         const revealObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
-                    // Optional: stop observing once revealed
-                    // observer.unobserve(entry.target); 
                 }
             });
-        }, {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        });
-
-        revealElements.forEach(el => {
-            revealObserver.observe(el);
-        });
-
-        // Booking Form -> WhatsApp Integration
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        revealElements.forEach(el => { revealObserver.observe(el); });
         document.getElementById('booking-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            
             const name = document.getElementById('name').value;
             const topic = document.getElementById('topic').value;
             const time = document.getElementById('time').value;
-            
             const phone = "233531244651";
             const text = `Hello Famous! I'd like to book a mentorship session.%0A%0A*Name:* ${name}%0A*Topic:* ${topic}%0A*Preferred Time:* ${time}`;
-            
             window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
         });
     </script>
 </body>
-</html>
+                                                                                                                                        </html>
