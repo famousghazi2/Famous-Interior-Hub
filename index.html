@@ -22,13 +22,13 @@
                         display: ['Playfair Display', 'serif'],
                     },
                     animation: {
-                        'float': 'float 6s ease-in-out infinite',
+                        'float': 'float 4s ease-in-out infinite',
                         'pulse-ring': 'pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-15px)' },
+                            '50%': { transform: 'translateY(-8px)' },
                         },
                         'pulse-ring': {
                             '0%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.7)' },
@@ -98,6 +98,27 @@
             background: linear-gradient(to right, #F4E4AE, #D4AF37);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+        .logo-box {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover .logo-box {
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
     </style>
 </head>
@@ -272,10 +293,11 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="glass-card p-6 rounded-2xl reveal">
+                <!-- AutoCAD -->
+                <div class="glass-card p-6 rounded-2xl reveal group">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-14 h-14 rounded-lg bg-white/5 p-2 flex items-center justify-center border border-white/10">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Autodesk_AutoCAD_logo.svg/512px-Autodesk_AutoCAD_logo.svg.png" alt="AutoCAD Logo" class="w-full h-full object-contain">
+                        <div class="logo-box">
+                            <img src="https://cdn.worldvectorlogo.com/logos/autocad-1.svg" alt="AutoCAD" class="animate-float" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-red-500 font-bold text-xl\'>AC</span>';">
                         </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">2D Drafting</span>
                     </div>
@@ -286,10 +308,11 @@
                     </a>
                 </div>
 
-                <div class="glass-card p-6 rounded-2xl reveal" style="transition-delay: 100ms;">
+                <!-- SketchUp -->
+                <div class="glass-card p-6 rounded-2xl reveal group" style="transition-delay: 100ms;">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-14 h-14 rounded-lg bg-white/5 p-2 flex items-center justify-center border border-white/10">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/SketchUp_logo.svg/512px-SketchUp_logo.svg.png" alt="SketchUp Logo" class="w-full h-full object-contain">
+                        <div class="logo-box">
+                            <img src="https://cdn.worldvectorlogo.com/logos/sketchup-1.svg" alt="SketchUp" class="animate-float" style="animation-delay: 0.5s;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-blue-500 font-bold text-xl\'>SU</span>';">
                         </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">3D Modeling</span>
                     </div>
@@ -300,10 +323,11 @@
                     </a>
                 </div>
 
-                <div class="glass-card p-6 rounded-2xl reveal" style="transition-delay: 200ms;">
+                <!-- Revit -->
+                <div class="glass-card p-6 rounded-2xl reveal group" style="transition-delay: 200ms;">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-14 h-14 rounded-lg bg-white/5 p-2 flex items-center justify-center border border-white/10">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Autodesk_Revit_Logo.svg/512px-Autodesk_Revit_Logo.svg.png" alt="Revit Logo" class="w-full h-full object-contain">
+                        <div class="logo-box">
+                            <img src="https://cdn.worldvectorlogo.com/logos/revit-1.svg" alt="Revit" class="animate-float" style="animation-delay: 1s;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-teal-500 font-bold text-xl\'>RV</span>';">
                         </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">BIM</span>
                     </div>
@@ -314,10 +338,11 @@
                     </a>
                 </div>
 
-                <div class="glass-card p-6 rounded-2xl reveal" style="transition-delay: 300ms;">
+                <!-- Rhino -->
+                <div class="glass-card p-6 rounded-2xl reveal group" style="transition-delay: 300ms;">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-14 h-14 rounded-lg bg-white/5 p-2 flex items-center justify-center border border-white/10">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Rhinoceros_3D_logo.svg/512px-Rhinoceros_3D_logo.svg.png" alt="Rhino Logo" class="w-full h-full object-contain">
+                        <div class="logo-box">
+                            <img src="https://cdn.worldvectorlogo.com/logos/rhinoceros.svg" alt="Rhino" class="animate-float" style="animation-delay: 1.5s;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-gray-300 font-bold text-xl\'>RH</span>';">
                         </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-white/10 px-2 py-1 rounded">NURBS</span>
                     </div>
@@ -328,10 +353,11 @@
                     </a>
                 </div>
 
-                <div class="glass-card p-6 rounded-2xl reveal border-gold/30 bg-gradient-to-b from-gold/5 to-transparent" style="transition-delay: 400ms;">
+                <!-- D5 Render -->
+                <div class="glass-card p-6 rounded-2xl reveal group border-gold/30 bg-gradient-to-b from-gold/5 to-transparent" style="transition-delay: 400ms;">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="w-14 h-14 rounded-lg bg-gold/10 p-2 flex items-center justify-center border border-gold/20">
-                            <img src="https://logo.clearbit.com/d5render.com" alt="D5 Render Logo" class="w-full h-full object-contain rounded">
+                        <div class="logo-box border-gold/20 bg-gold/10">
+                            <img src="https://logo.clearbit.com/d5render.com" alt="D5 Render" class="animate-float rounded" style="animation-delay: 2s;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-gold font-bold text-xl\'>D5</span>';">
                         </div>
                         <span class="text-[0.65rem] font-bold uppercase tracking-widest bg-gold/20 text-gold px-2 py-1 rounded">Real-Time</span>
                     </div>
@@ -342,8 +368,9 @@
                     </a>
                 </div>
                 
+                <!-- Custom Request -->
                 <div class="glass-card p-6 rounded-2xl flex flex-col justify-center items-center text-center reveal border-dashed border-white/20 hover:border-gold/50" style="transition-delay: 500ms;">
-                    <i data-lucide="help-circle" class="w-10 h-10 text-gold mb-3"></i>
+                    <i data-lucide="help-circle" class="w-10 h-10 text-gold mb-3 animate-float"></i>
                     <h3 class="text-lg font-bold mb-2">Need something else?</h3>
                     <p class="text-xs text-gray-400 mb-4">We also install Enscape, Lumion, V-Ray, Corona, and Adobe Suite.</p>
                     <a href="https://wa.me/233531244651?text=Hello%20Famous,%20I%20need%20help%20with%20a%20specific%20software%20installation." target="_blank" class="text-sm font-semibold text-gold hover:text-white transition-colors underline underline-offset-4">
@@ -733,4 +760,4 @@
         });
     </script>
 </body>
-                                                                                                                                        </html>
+    </html>
